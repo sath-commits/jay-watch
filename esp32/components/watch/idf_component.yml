@@ -1,0 +1,9 @@
+## The kids' watch (CONFIG_WATCH_APP). LVGL and the codecs come through the
+## muse component; this adds only the file system for voice messages, word
+## pictures and the event log. The rule keys on a string that every build
+## defines (Kconfig: WATCH_DEPS), so other builds don't fetch it.
+dependencies:
+  joltwallet/littlefs:
+    version: "^1.23"
+    rules:
+      - if: '$CONFIG{WATCH_DEPS} == "y"'

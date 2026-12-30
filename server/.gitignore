@@ -1,0 +1,11 @@
+.venv/
+data/*.db
+data/*.db-*
+/data/fw/
+/data/msg/
+/data/voice/
+/data/wordpic/
+.pytest_cache/
+__pycache__/
+*.pyc
+.mypy_cache/

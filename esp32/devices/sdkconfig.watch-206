@@ -1,0 +1,39 @@
+# The kids' watch on the Waveshare ESP32-S3-Touch-AMOLED-2.06.
+#
+# Load last, after sdkconfig.muse and sdkconfig.muse-waveshare-s3-206:
+#   tools/muse/board.sh build watch-206
+# which also passes -DWATCH_APP=1 (firmware name jay-watch, version from
+# watch_version.txt) and builds in build-watch-206/.
+#
+# The board's facts are in sdkconfig.muse-waveshare-s3-206 and
+# devices/waveshare-s3-206.md. What this profile changes, and every
+# CONFIG_WATCH_* switch, is in docs/plat-notes.md at the top of the repository.
+
+# The watch replaces the SDK's screen (components/watch/Kconfig). The feature
+# switches, the child's name and the power options keep their defaults; set
+# them here or in build-watch-206/sdkconfig to change one.
+CONFIG_WATCH_APP=y
+
+# The CPU powers down in light sleep (0.65 mA by Espressif) for 8.6 KB of
+# internal RAM. The stock screen cannot spare it; the watch had 60 KB free and
+# never under 37 on a day of real use (the "ram" of the server's power: line).
+# Without the memory, or after a crash, it runs as before (muse_input.c).
+CONFIG_PM_POWER_DOWN_CPU_IN_LIGHT_SLEEP=y
+
+# Your server's address. Put it here or, to keep it out of git, send it over
+# USB: >watch_url=https://...   The key is never built in: see docs/setup.md.
+CONFIG_WATCH_SERVER_URL=""
+
+# Names on the watch. Uncomment and change these in your own private copy; do
+# not commit them to a public one.
+# CONFIG_WATCH_CHILD_NAME="friend"
+# CONFIG_WATCH_PARENT1_NAME="Dad"
+# CONFIG_WATCH_PARENT2_NAME="Mom"
+
+# Muse is off. components/watch/Kconfig says why, and what changes when it is on.
+# CONFIG_WATCH_MUSE is not set
+
+# Firmware comes from the family server only (GET /v1/fw/watch-206/<ver>.bin,
+# components/watch/plat/w_ota.c). The Muse app's update, which would install
+# the stock muse-gadget firmware over the watch, is off.
+# CONFIG_HOMEHUB_OTA_ENABLED is not set

@@ -1,0 +1,52 @@
+{
+  "Activities": [
+    ["Name", "Group", "Kind", "Minutes", "Days", "Remind at", "Weekly target"],
+    ["Homework", "Must do", "Tick", "", "Every day", "", ""],
+    ["Read a few pages", "Must do", "Tick", "", "Every day", "", ""],
+    ["Put toys away", "Must do", "Tick", "", "Every day", "", ""],
+    ["Put shoes away", "Must do", "Tick", "", "Every day", "", ""],
+    ["Piano", "Practice", "Timer", 20, "Every day", "", ""],
+    ["Drawing", "Practice", "Timer", 15, "Every day", "", ""],
+    ["Math", "Practice", "Timer", 15, "Every day", "", ""],
+    ["Clothes in the washer", "Practice", "Tick", "", "Every day", "", ""],
+    ["Set the table", "Practice", "Tick", "", "Every day", "", ""],
+    ["Reading", "Track only", "Timer", 20, "Every day", "", ""]
+  ],
+  "Rewards": [
+    ["Ticket", "Peanuts", "Allowed days", "Max per week"],
+    ["20 min YouTube", 20, "Any", ""],
+    ["Stay up 15 min later", 15, "Weekend", ""],
+    ["Friday movie pick", 40, "Any", ""],
+    ["Ice cream trip", 60, "Any", ""],
+    ["10 more minutes of games", 10, "Any", ""],
+    ["A small toy", 50, "Any", ""],
+    ["Trip to the playground", 30, "Any", ""],
+    ["Family game night", 30, "Weekend", ""],
+    ["Playdate with a friend", 50, "Weekend", ""],
+    ["Bake cookies together", 40, "Any", ""]
+  ],
+  "Timetable": [
+    ["Day", "Start", "Name"]
+  ],
+  "Countdowns": [
+    ["Name", "Date"]
+  ],
+  "Settings": [
+    ["Setting", "Value"],
+    ["School quiet start", ""],
+    ["School quiet end", ""],
+    ["School days", "Weekdays"],
+    ["Bedtime quiet start", ""],
+    ["Bedtime quiet end", ""],
+    ["Wake-up alarm", ""],
+    ["Bedtime alarm", ""],
+    ["Must-do deadline", ""],
+    ["Rest days per week", 1],
+    ["Default brightness", "Mid"],
+    ["Screen timeout seconds", 5],
+    ["Snake minutes per day", 10],
+    ["Math level", "Auto"],
+    ["Muse chat", "Main"],
+    ["Time zone", ""]
+  ]
+}

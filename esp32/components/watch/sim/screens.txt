@@ -1,0 +1,151 @@
+# The script behind docs/screens/: one picture per screen, same data every run.
+# Run by shots.sh from this folder. Monday 21 December 2026, Pacific time.
+zone -480
+time 2026-12-21 16:12
+demo
+init
+shot clock.png
+open apps
+shot apps.png
+home
+open today
+shot today.png
+tap 200 180
+shot today-peanut.png
+tap 200 180
+home
+open timer 0
+shot timer.png
+home
+open jay
+run 300
+shot jay.png
+home
+open nest
+shot nest.png
+home
+open week
+shot week.png
+home
+open tickets
+shot tickets.png
+home
+open math
+shot math.png
+home
+set math 5
+open math
+shot math-level5.png
+home
+set math 2
+open words
+shot words.png
+home
+open snake
+run 2600
+swipe 200 300 300 300
+run 1500
+shot snake.png
+home
+open maze
+run 300
+shot maze-setup.png
+home
+pref 0 41
+open maze
+run 600
+tilt 60 250
+run 900
+shot maze.png
+tilt 0 0
+home
+pref 1 6
+open maze
+run 600
+shot maze-level6.png
+home
+set snake 600
+open maze
+shot maze-resting.png
+set snake 0
+home
+open steps
+shot steps.png
+home
+time 2026-12-21 11:05
+open school
+shot timetable.png
+home
+open countdown
+shot countdown.png
+home
+time 2026-12-21 16:12
+set messages 1
+open messages
+shot messages.png
+home
+open settings
+shot settings.png
+swipe 200 420 200 120 300
+run 800
+shot settings-more.png
+home
+open torch
+shot flashlight.png
+home
+open settings 1
+swipe 200 420 200 60 300
+run 600
+swipe 200 420 200 60 300
+run 800
+shot settings-parents.png
+swipe 200 330 200 330 900
+run 300
+shot start-fresh.png
+tap 110 410
+home
+time 2026-12-21 11:05
+open messages 1
+shot pull-down.png
+home
+time 2026-12-21 16:12
+set face 6
+open clock
+shot clock-wizard.png
+open jay
+run 300
+shot jay-wizard.png
+home
+set face 0
+open card 1029
+run 300
+shot card-treasure.png
+home
+set egg 2
+open card 4
+run 300
+shot card-hatch.png
+home
+open week
+shot week-hatched.png
+home
+set egg 0
+sync {"now":1797898320,"off":-28800,"bon":[[1,3,"Helped a friend tidy up"]]}
+shot card-bonus.png
+home
+sync {"now":1797898320,"off":-28800,"bon":[[2,0,"30 more minutes with friends"]]}
+shot card-treat.png
+home
+open card 259
+shot card-message.png
+home
+time 2026-12-21 16:59
+run 70000
+shot reminder.png
+home
+open wifi
+shot wifi-looking.png
+run 3000
+shot wifi.png
+open wifikey
+shot wifi-keyboard.png

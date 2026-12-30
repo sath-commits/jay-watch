@@ -1,0 +1,16 @@
+w_time.c
+w_json.c
+w_cfg.c
+w_log.c
+w_state.c
+w_today.c
+w_game.c
+w_remind.c
+w_snake.c
+w_math.c
+w_words.c
+w_steps.c
+w_pedo.c
+w_sync.c
+w_rand.c
+w_maze.c

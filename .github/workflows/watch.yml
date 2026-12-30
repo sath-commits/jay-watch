@@ -1,0 +1,82 @@
+# Builds the kids' watch firmware and uploads it to the watch's server. The
+# watch asks the server once a day, and when it goes on the charger, and installs a newer build
+# only on the charger with the battery above 50%, so no Mac is needed after
+# the first flash over USB.
+#
+# Run it from the Actions tab of your own private copy. Set the repo variable
+# WATCH_SERVER to your server's https address, and this secret (Settings >
+# Secrets and variables > Actions):
+#   WATCH_ADMIN_KEY   the server's admin key
+#                     (Railway > jay-watch > Variables > ADMIN_KEY)
+#
+# The version is the first two numbers of esp32/watch_version.txt plus this
+# workflow's run number, so every build is newer than the one before. Raise
+# the first two numbers by hand for a release worth naming.
+
+name: Watch firmware
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One build at a time; a newer push replaces a queued one.
+concurrency:
+  group: watch-firmware
+  cancel-in-progress: true
+
+env:
+  WATCH_SERVER: ${{ vars.WATCH_SERVER }}
+
+jobs:
+  build-and-upload:
+    name: Build and upload to the watch's server
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check the settings
+        env:
+          WATCH_ADMIN_KEY: ${{ secrets.WATCH_ADMIN_KEY }}
+        run: |
+          if [ -z "$WATCH_ADMIN_KEY" ] || [ -z "$WATCH_SERVER" ]; then
+            echo "::error::Set WATCH_ADMIN_KEY and WATCH_SERVER (see the top of watch.yml)"
+            exit 1
+          fi
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Free disk space (preinstalled Android SDK, ~12 GB)
+        run: sudo rm -rf /usr/local/lib/android
+
+      - name: Set the version
+        run: |
+          base=$(cut -d. -f1,2 esp32/watch_version.txt)
+          ver="$base.${{ github.run_number }}"
+          echo "$ver" > esp32/watch_version.txt
+          echo "WATCH_VER=$ver" >> "$GITHUB_ENV"
+          echo "Building jay-watch $ver"
+
+      - name: Test the watch's rules on the host
+        run: esp32/components/watch/tests/run.sh
+
+      - name: Build the firmware
+        uses: espressif/esp-idf-ci-action@9d38657f3d789ca759b2b37aaf5ceffbc42c4f0d # v1
+        with:
+          esp_idf_version: v6.0.3
+          target: esp32s3
+          path: esp32
+          command: tools/muse/board.sh build watch-206
+
+      - name: Upload to the server
+        env:
+          WATCH_ADMIN_KEY: ${{ secrets.WATCH_ADMIN_KEY }}
+        run: |
+          bin=esp32/build-watch-206/jay-watch.bin
+          ls -l "$bin"
+          curl -fsS -X POST "$WATCH_SERVER/v1/fw/watch-206?ver=$WATCH_VER" \
+            -H "X-Admin-Key: $WATCH_ADMIN_KEY" \
+            -H "Content-Type: application/octet-stream" \
+            --data-binary @"$bin"

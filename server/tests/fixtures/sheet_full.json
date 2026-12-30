@@ -1,0 +1,54 @@
+{
+  "Activities": [
+    ["Name", "Group", "Kind", "Minutes", "Days", "Remind at", "Weekly target"],
+    ["Homework", "Must do", "Tick", "", "Weekdays", "", ""],
+    ["Read a few pages", "Must do", "Tick", "", "Mon, Wed, Fri", "", ""],
+    ["Put toys away", "Must do", "Tick", "", "Every day", "", ""],
+    ["Put shoes away", "Must do", "Tick", "", "", "", ""],
+    ["Piano", "Practice", "Timer", "20", "Every day", "5:00 PM", "5"],
+    ["Drawing", "Practice", "Timer", 15, "Mon-Fri", "17:30", 3],
+    ["Math", "Practice", "Timer", 15.0, "Weekend", "10am", ""],
+    ["Clothes in the washer", "Practice", "Tick", "", "Every day", "", ""],
+    ["Set the table", "Practice", "Tick", "", "Sat", "", "1"],
+    [],
+    ["Reading", "Track only", "Timer", 20, "Every day", "7:15 pm", ""]
+  ],
+  "Rewards": [
+    ["Ticket", "Peanuts", "Allowed days", "Max per week"],
+    ["20 min YouTube", "5", "Any", "3"],
+    ["Stay up 15 min later", 4, "Weekend", ""],
+    ["Friday movie pick", 10, "Any", 1],
+    ["Ice cream trip", 15, "", ""],
+    ["10 more minutes of Snake", 3, "Any", ""]
+  ],
+  "Timetable": [
+    ["Day", "Start", "Name"],
+    ["Monday", "9:30 AM", "Math"],
+    ["Monday", "8:55 AM", "Morning meeting"],
+    ["Tue", "13:00", "Library"],
+    ["Friday", "2pm", "Art"]
+  ],
+  "Countdowns": [
+    ["Name", "Date"],
+    ["Your birthday", "2027-05-01"],
+    ["School play", "1/14/2027"],
+    ["Fall fair 2026", "November 8, 2026"]
+  ],
+  "Settings": [
+    ["Setting", "Value"],
+    ["School quiet start", "8:30 AM"],
+    ["School quiet end", "3:30 PM"],
+    ["School days", "Weekdays"],
+    ["Bedtime quiet start", "8:00 PM"],
+    ["Bedtime quiet end", "6:30 AM"],
+    ["Wake-up alarm", "6:30 AM"],
+    ["Bedtime alarm", "8:00 PM"],
+    ["Must-do deadline", "6:30 PM"],
+    ["Rest days per week", "1"],
+    ["Default brightness", "Low"],
+    ["Screen timeout seconds", "5"],
+    ["Snake minutes per day", "10"],
+    ["Math level", "Auto"],
+    ["Time zone", "America/Los_Angeles"]
+  ]
+}

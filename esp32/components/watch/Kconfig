@@ -1,0 +1,187 @@
+menu "Kids' watch"
+
+    config WATCH_APP
+        bool "Run the kids' watch instead of the Muse face"
+        depends on MUSE_BOARD_WAVESHARE_S3_206 && !MUSE_WASM_APPS
+        default n
+        help
+            Replaces the SDK's own screen with the watch (components/watch):
+            clock, today's list, timers, Jay, games, voice messages, and Muse
+            on a hold of BOOT. Build it with
+            `tools/muse/board.sh build watch-206` (devices/sdkconfig.watch-206),
+            which also names the firmware jay-watch. docs/plat-notes.md
+            describes the platform layer.
+
+    # Always present in sdkconfig.json, including when the bool is off: the
+    # component manager reads manifests before every Kconfig is known.
+    config WATCH_DEPS
+        string
+        default "y" if WATCH_APP
+        default "n"
+
+    if WATCH_APP
+
+        config WATCH_CHILD_NAME
+            string "Child's name"
+            default "friend"
+            help
+                Shown by Jay and on tickets.
+
+        config WATCH_PARENT1_NAME
+            string "First parent, as the watch calls them"
+            default "Dad"
+            help
+                On the left in Messages. Keep it short.
+
+        config WATCH_PARENT2_NAME
+            string "Second parent, as the watch calls them"
+            default "Mom"
+
+        config WATCH_SERVER_URL
+            string "Parent server URL"
+            default ""
+            help
+                Base URL of the family server, such as
+                https://watch.example.org (no trailing slash). Empty: set it
+                over the console with `>watch_url=...`; a URL set there wins.
+                The server key is never built in: set it with `>watch_key=...`.
+
+        config WATCH_DEV_ALLOW_HTTP
+            bool "Developer: allow a plain http:// server URL"
+            default n
+            help
+                For a server on the desk during bring-up. The key then crosses
+                the network unencrypted: never leave this on.
+
+        config WATCH_TZ_OFFSET_MIN
+            int "Local time offset from UTC, minutes (until the first sync)"
+            range -720 840
+            default -480
+            help
+                Used only until the first sync, which brings the real offset
+                and the next daylight-saving change.
+
+        menu "Features"
+            config WATCH_FACES
+                bool "Clock face themes"
+                default y
+            config WATCH_TIMETABLE
+                bool "School timetable"
+                default y
+            config WATCH_COUNTDOWNS
+                bool "Countdowns"
+                default y
+            config WATCH_ACTIVE_MINUTES
+                bool "Active minutes"
+                default y
+            config WATCH_WORD_PICTURES
+                bool "Tamil word pictures"
+                default y
+            config WATCH_MATH
+                bool "Math game"
+                default y
+            config WATCH_SNAKE
+                bool "Snake"
+                default y
+            config WATCH_NEST
+                bool "Jay's nest"
+                default y
+            config WATCH_WORDS
+                bool "Words of the day"
+                default y
+            config WATCH_QUEST
+                bool "Weekly quest"
+                default y
+            config WATCH_MESSAGES
+                bool "Voice messages"
+                default y
+            config WATCH_STEPS
+                bool "Steps"
+                default y
+            config WATCH_SLEEP_LOG
+                bool "Sleep log"
+                default y
+            config WATCH_MUSE
+                bool "Muse (Meta's AI assistant) on a hold of BOOT"
+                default n
+                help
+                    Off: BOOT has no hold, the watch never offers itself for
+                    pairing over Bluetooth, and it joins Wi-Fi by itself.
+                    Meta's terms say Muse may not be used by anyone under 18
+                    (https://muse.ai/terms). Read them before turning this on.
+            config WATCH_TORCH
+                bool "Flashlight (white screen at full brightness, 30 seconds)"
+                default y
+            config WATCH_MAZE
+                bool "Tilt maze (shares Snake's daily minutes)"
+                default y
+        endmenu
+
+        config WATCH_DEV_TOOLS
+            bool "Developer: fake buttons, fake touches and screenshots on the console"
+            default n
+            select LV_USE_SNAPSHOT
+            help
+                Console lines that press a button, tap or swipe the screen and
+                open a screen by name, and the 'p' key that sends a screenshot
+                (plat/w_dev.c, tools/muse/snap.py), and the scripted battery
+                day (plat/w_replay.c). Costs about 2 KB of code and, while a
+                screenshot is taken, a buffer the size of the screen in PSRAM.
+                Off in the build a child wears (since build 15): turn it on
+                for a session at the desk.
+
+        menu "Power"
+            config WATCH_DEV_KEEP_USB
+                bool "Developer: never sleep the chip while on USB power"
+                default y
+                help
+                    The console is the chip's own USB port, and light or deep
+                    sleep drops it. With this on, the watch stays out of both
+                    while USB power is present, so logs and flashing keep
+                    working on the desk. Turn it off only to measure the
+                    charger case.
+
+            config WATCH_DEEP_SLEEP
+                bool "Deep sleep with the screen off (experimental)"
+                default n
+                help
+                    After WATCH_DEEP_SLEEP_AFTER_S with the screen off on
+                    battery, saves state and deep-sleeps. Wakes on BOOT
+                    (GPIO0 low), PWR (GPIO10 high) or the next reminder. The
+                    wake is a full restart, so Muse and Wi-Fi start over.
+                    Never tried on hardware.
+
+            config WATCH_DEEP_SLEEP_AFTER_S
+                int "Seconds of dark screen before deep sleep"
+                depends on WATCH_DEEP_SLEEP
+                range 30 3600
+                default 180
+
+            config WATCH_PANEL_POWER_OFF
+                bool "Cut the display rail (ALDO2) with the screen off (experimental)"
+                default n
+                help
+                    Beyond the panel's own sleep command, turns the display's
+                    supply off and re-runs the panel's start-up when the
+                    screen comes back. Never tried on hardware: leave off
+                    until it has been.
+        endmenu
+
+        config WATCH_SYNC_MINUTES
+            int "Minutes between syncs"
+            range 5 1440
+            default 60
+
+        config WATCH_OTA_SELFTEST_MINUTES
+            int "Minutes a new firmware has to prove itself"
+            range 3 120
+            default 15
+            help
+                After an update, the new firmware must start the screen, read
+                the touch controller, join Wi-Fi and finish one sync within
+                this time. Otherwise the watch restarts into the version
+                before.
+
+    endif
+
+endmenu
